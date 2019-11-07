@@ -5,20 +5,10 @@
 
 小鹅通 App SDK 是为移动端应用打造的在线店铺交易系统，通过一个 SDK 便可以在 App 内集成小鹅通提供的整个店铺服务，实现静默登录, 跳转支付等功能来实现 App 端的交易闭环。
 
-## 2. 安装
+## 2. 接入
 
-### 2.1 通过 CocoaPods 安装
+### 2.1 接入要求
 
-1. 在你的 Podfile 文件中添加 pod 'XEShopSDK'
-2. 在命令行中运行 pod install 或 pod update.
-
-### 2.2 手动导入
-
-将 XEShopSDK 文件夹中的内容添加到你的 Xcode 工程中。
-
-## 3. 接入
-
-### 3.1 接入要求
 - iOS 8.0 或更高
 - Xcode 9.0 或更高版本（建议使用最新版本）
 
@@ -26,17 +16,30 @@
 
 #### 3.2.1 引入 framework
 
+推荐使用 CocoaPods 导入 framework。如有特殊需求，也可以手动导入。
+
+#### CococaPods 导入
+
+在你的 Podfile 文件中加入一行：pod 'XEShopSDK'
+
+运行 pod install
+
+#### 手动导入
+
 XEShopSDK.framework 加入到工程
 将对应的 framework 添加到 Embedded Binaries 中
+
 ![](http://doc.xiaoeknow.com/Public/Uploads/2019-11-01/5dbbdff65a7c7.png)
 
 
 ##### 3.2.2 配置 Info.plist 中的权限
 
 - 设置 Photo Privacy (用户更改头像)
+
 ![](http://doc.xiaoeknow.com/Public/Uploads/2019-11-01/5dbbe00de8620.png)
 
 - 设置 Schemes (付款需要用户打开微信)
+
 ![](http://doc.xiaoeknow.com/Public/Uploads/2019-11-01/5dbbe02c23063.png)
 
 
