@@ -5,22 +5,33 @@
 
 小鹅通 App SDK 是为移动端应用打造的在线店铺交易系统，通过一个 SDK 便可以在 App 内集成小鹅通提供的整个店铺服务，实现静默登录, 跳转支付等功能来实现 App 端的交易闭环。
 
-## 2. 接入
+## 2. 安装
 
-### 2.1 接入要求
+### 2.1 通过 CocoaPods 安装
+
+1. 在你的 Podfile 文件中添加 pod 'XEShopSDK'
+2. 在命令行中运行 pod install 或 pod update.
+
+### 2.2 手动导入
+
+将 XEShopSDK 文件夹中的内容添加到你的 Xcode 工程中。
+
+## 3. 接入
+
+### 3.1 接入要求
 - iOS 8.0 或更高
 - Xcode 9.0 或更高版本（建议使用最新版本）
 
-### 2.2 接入流程
+### 3.2 接入流程
 
-#### 2.2.1 引入 framework
+#### 3.2.1 引入 framework
 
 XEShopSDK.framework 加入到工程
 将对应的 framework 添加到 Embedded Binaries 中
 ![](http://doc.xiaoeknow.com/Public/Uploads/2019-11-01/5dbbdff65a7c7.png)
 
 
-##### 2.2.2 配置 Info.plist 中的权限
+##### 3.2.2 配置 Info.plist 中的权限
 
 - 设置 Photo Privacy (用户更改头像)
 ![](http://doc.xiaoeknow.com/Public/Uploads/2019-11-01/5dbbe00de8620.png)
@@ -29,7 +40,7 @@ XEShopSDK.framework 加入到工程
 ![](http://doc.xiaoeknow.com/Public/Uploads/2019-11-01/5dbbe02c23063.png)
 
 
-#### 2.2.3 配置 app scheme（微信支付完成后跳转回App）
+#### 3.2.3 配置 app scheme（微信支付完成后跳转回App）
 
 ![](http://doc.xiaoeknow.com/Public/Uploads/2019-11-01/5dbbe03b2aed7.png)
 
@@ -38,11 +49,11 @@ XEShopSDK.framework 加入到工程
 ⚠️只有配置了 Scheme, 并正确调用 SDK 的对应方法，微信支付完成后才能正确跳转回到你的 app 中。
 
 
-## 3. 使用
+## 4. 使用
 
 小鹅通 SDK 依托于 XEWebView 来进行页面展示. 类似 UIWebView, 传入店铺页面地址，就可以进行完整的商品展示购买流程。具体可参考 DEMO。
 
-### 3.1 初始化 SDK
+### 4.1 初始化 SDK
 
 使用 SDK 前需要先初始化。
 
@@ -54,7 +65,7 @@ config.enableLog = NO; // 关闭 sdk 的 log 输出
 [XESDK.shared initializeSDKWithConfig:conf]; // 使用配置初始化 SDK
 ```
 
-### 3.2 界面展示
+### 4.2 界面展示
 
 使用 XEWebView 来展示店铺界面
 
@@ -67,7 +78,7 @@ self.webView.noticeDelegate = self; // 实现代理方法，监听相关的通�
 [self.webView loadRequest:urlRequest];
 ```
 
-### 3.3 登录态同步
+### 4.3 登录态同步
 
 当遇到需要登陆才可以访问的页面时，会触发下面的回调，此时去获取登录态信息，并同步给 SDK。
 
@@ -101,9 +112,9 @@ self.webView.noticeDelegate = self; // 实现代理方法，监听相关的通�
 }
 ```
 
-### 3.4 认证
+### 4.4 认证
 
-#### 3.4.1 同步认证信息
+#### 4.4.1 同步认证信息
 
 登录后获取认证信息。
 同步给 SDK 的方法如下：
@@ -113,7 +124,7 @@ self.webView.noticeDelegate = self; // 实现代理方法，监听相关的通�
                    cookieValue:(nullable NSString *)value;
 ```
 
-#### 3.4.2 清除认证信息
+#### 4.4.2 清除认证信息
 
 在三方 App 内发生用户切换或用户退出的时, 为了避免出现客户信息混乱, 请务必执行如下代码登出小鹅通用户角色.
 
@@ -122,7 +133,7 @@ self.webView.noticeDelegate = self; // 实现代理方法，监听相关的通�
 ```Objective-C
 - (void)logout;
 ```
-### 3.5 页面分享
+### 4.5 页面分享
 
 如需要获取页面的分享信息, 需要调用 XEWebView 的 `-share `方法来触发分享事件：
 
@@ -134,7 +145,7 @@ self.webView.noticeDelegate = self; // 实现代理方法，监听相关的通�
 
 并不是所有可见页面都能触发分享. 没有回调则代表该页面不可分享。
 
-### 3.6 日志开关
+### 4.6 日志开关
 
 SDK 提供了日志功能，默认日志为关闭状态. 开发者可以通过 XEConfig 中的设置打开日志开关.
 
@@ -143,7 +154,7 @@ SDK 提供了日志功能，默认日志为关闭状态. 开发者可以通过 X
 @property (nonatomic, assign) BOOL enableLog; 
 ```
 
-## 4. 常见问题
+## 5. 常见问题
 
 1. 分享回调没有图片等数据？
 答： 需在B端后台开通配置
